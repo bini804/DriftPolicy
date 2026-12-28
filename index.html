@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriftPolicy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#126958;--t:#e1f5ed;--glow:#a2f4ce">
+  <header>
+    <nav><b><i>↗</i>DriftPolicy</b><span>REINFORCEMENT LEARNING</span></nav>
+    <h1>Plan under uncertainty</h1>
+    <p>Edit a grid and see how slipping sideways changes the best action in each cell.</p>
+  </header>
+  <main>
+    <aside><h2>Environment</h2>
+<label>Grid map<textarea id="data" spellcheck="false" rows="6"></textarea></label>
+<small>S start · G goal (+1) · X trap (−1)<br># wall · . open space</small>
+<label>Sideways slip · <span id="risk"></span><input type="range" id="slip" min="0" max="60" step="5"></label>
+<div class="pair"><label>Discount<input type="number" id="discount" min="0" max=".99" step=".01"></label><label>Step cost<input id="cost" type="number" min="0" max="1" step=".01"></label></div>
+<button class="primary" id="go">Solve policy →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Optimal actions</h2><span class="badge">Value iteration</span></div>
+<p>Select an open cell to compare its four actions. Darker green means higher value.</p>
+<div class="scroll"><div id="map"></div></div>
+<article id="detail"></article>
+<div class="row"><h2>Convergence</h2><small>Maximum change per sweep</small></div>
+<div id="curve"></div>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 DriftPolicy</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
